@@ -879,14 +879,8 @@ Open Serial Monitor at 115200 baud to view:
 ## Contributors and Acknowledgements
 
 ### Project Team
-- **Reshma G.V.S.** - Lead Developer
-
-### Acknowledgements
-- Maxim Integrated for MAX30102 sensor and spo2_algorithm library
-- Asukiaaa for MPU9250 library
-- Mikal Hart for TinyGPSPlus library
-- Next.js team for the excellent framework
-- Vercel for deployment platform
+- **Reshma G.V.S.**
+- **Reena Sherley**
 
 ### Open Source Libraries Used
 - Next.js
@@ -908,13 +902,3 @@ This project is provided as-is for educational and demonstration purposes.
 For questions or collaboration, please contact the project maintainer via GitHub.
 
 ---
-
-## Contact and Support
-
-For issues, questions, or contributions:
-- GitHub Repository: https://github.com/Reshmagvs/CalmPulse_AI_finalyear_project
-- Create an issue for bug reports or feature requests
-
----
-
-**CalmPulse AI: Intelligent Monitoring. Timely Care.**
