@@ -21,6 +21,7 @@
 - [Telegram Notification System](#telegram-notification-system)
 - [ThingSpeak Integration](#thingspeak-integration)
 - [Frontend and Caregiver Dashboard](#frontend-and-caregiver-dashboard)
+- [Demo Mode and Simulation](#demo-mode-and-simulation)
 - [Backend and API Architecture](#backend-and-api-architecture)
 - [Database Architecture](#database-architecture)
 - [Complete Repository Directory Structure](#complete-repository-directory-structure)
@@ -376,9 +377,13 @@ Please check on the individual and follow the prescribed care instructions.
    - Manual distress alert button
 
 5. **Monitoring** (`/monitoring`)
-   - Placeholder sensor data display
-   - Wearable connection status
-   - Pending hardware integration banner
+   - Live simulated sensor readings (Demo Mode)
+   - Heart rate, SpO2, accelerometer, gyroscope displays
+   - Three demonstration scenarios: Calm, Increased Activity, Distress Event
+   - Simulation controls (start, pause, resume, reset, clear)
+   - Real-time sensor data updates every 2 seconds
+   - Distress event detection and alerts
+   - Wearable connection status (pending hardware integration)
 
 6. **Distress Alerts** (`/alerts`)
    - Manual alert generation form
@@ -410,6 +415,94 @@ Please check on the individual and follow the prescribed care instructions.
 - Neutral: #8291A5
 
 **Typography**: Inter (clean, modern sans-serif)
+
+---
+
+## Demo Mode and Simulation
+
+CalmPulse AI includes a comprehensive Demo Mode that allows you to demonstrate the system's functionality without connecting physical ESP32 hardware. All sensor readings are simulated for educational and demonstration purposes only.
+
+**Important**: Demo Mode data is fictional and not clinically validated. Do not use simulated readings for actual patient care or medical decisions.
+
+### Demonstration Scenarios
+
+The system provides three pre-configured scenarios to demonstrate different monitoring states:
+
+#### Scenario 1: Calm / Normal
+- Stable heart rate (65-85 BPM)
+- Stable SpO2 (97-100%)
+- Low movement intensity (5-15%)
+- Normal accelerometer and gyroscope readings
+- Activity classification: "Normal Activity"
+- No distress event
+
+#### Scenario 2: Increased Activity
+- Gradually changing heart rate (90-120 BPM)
+- Increased movement intensity (30-60%)
+- Changing accelerometer readings
+- Increased gyroscope activity
+- Activity classification: "Increased Activity"
+- Observe demonstration classification changes
+
+#### Scenario 3: Simulated Distress Event
+- Elevated physiological readings (130-160 BPM)
+- Decreased SpO2 (92-97%)
+- High movement intensity (70-100%)
+- Increased or repetitive movement patterns
+- Activity classification: "Potential Distress Event"
+- Triggers distress alert notification
+- Updates dashboard counters and alert history
+
+### Simulation Controls
+
+The Monitoring page provides the following controls:
+
+- **Start Simulation**: Begin generating simulated sensor data
+- **Pause**: Temporarily stop data updates
+- **Resume**: Continue paused simulation
+- **Stop**: End the simulation
+- **Reset**: Clear current readings and return to initial state
+- **Clear Data**: Remove all simulation data from localStorage
+- **Scenario Selection**: Switch between Calm, Activity, and Distress scenarios
+- **Trigger Distress Event**: Immediately switch to distress scenario
+
+### Sensor Data Display
+
+Demo Mode displays the following simulated readings:
+
+**Primary Metrics**:
+- Heart Rate (BPM) with color-coded status
+- SpO2 (%) with color-coded status
+- Movement Intensity (%)
+- Activity Classification
+
+**Detailed Sensor Data**:
+- Accelerometer X, Y, Z (m/s²)
+- Gyroscope X, Y, Z (°/s)
+
+### Data Persistence
+
+Simulation state and historical readings are stored in browser localStorage:
+- State persists across page refreshes
+- Last 100 readings are retained
+- Can be cleared via "Clear Data" button
+- Data is browser-specific and does not sync across devices
+
+### Integration with Alert System
+
+When the Distress scenario is active:
+- Dashboard displays "DISTRESS EVENT DETECTED" banner
+- Manual alerts can be generated from the Alerts page
+- Alert history records the simulated distress event
+- Telegram notifications can be sent (if configured)
+
+### Limitations
+
+- Simulated data does not represent actual patient measurements
+- No clinical validation of thresholds or classifications
+- Cannot replace real hardware monitoring
+- Data is stored locally in the browser only
+- No real-time connection to ESP32 device
 
 ---
 
@@ -757,7 +850,20 @@ Open Serial Monitor at 115200 baud to view:
    - Check alert history
    - Test notification from Settings
 
-3. **Dashboard Analytics**
+3. **Demo Mode Testing**
+   - Navigate to Monitoring page
+   - Start simulation with Calm scenario
+   - Verify sensor readings update every 2 seconds
+   - Switch to Increased Activity scenario
+   - Observe changing sensor values
+   - Trigger Simulated Distress Event
+   - Verify "DISTRESS EVENT DETECTED" banner appears
+   - Pause and resume simulation
+   - Reset simulation data
+   - Clear simulation data
+   - Refresh page and verify state persists
+
+4. **Dashboard Analytics**
    - Load demo data
    - Verify KPI calculations
    - Check chart rendering
@@ -810,6 +916,10 @@ Open Serial Monitor at 115200 baud to view:
 - ✅ Server-side Telegram API integration
 - ✅ Settings page with configuration status
 - ✅ Demo data loader
+- ✅ Demo Mode with simulated sensor readings
+- ✅ Three demonstration scenarios (Calm, Activity, Distress)
+- ✅ Real-time simulation controls (start, pause, resume, reset, clear)
+- ✅ Live sensor data display (heart rate, SpO2, accelerometer, gyroscope)
 - ✅ Responsive design (desktop, tablet, mobile)
 - ✅ Toast notification system
 - ✅ Modal confirmation dialogs
@@ -819,7 +929,7 @@ Open Serial Monitor at 115200 baud to view:
 ## Partially Implemented Features
 
 ### Web Dashboard Layer
-- 🟡 Monitoring page: Sensor cards are placeholders awaiting hardware integration
+- 🟡 Monitoring page: Simulated sensor data with Demo Mode; real ESP32 hardware integration pending
 - 🟡 Database: Currently using localStorage; Supabase/PostgreSQL migration planned
 - 🟡 Authentication: No nurse authentication implemented (demo environment)
 - 🟡 Real-time sensor data: No WebSocket connection to ESP32 yet
