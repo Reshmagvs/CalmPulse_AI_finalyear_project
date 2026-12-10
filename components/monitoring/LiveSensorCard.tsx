@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { Heart, Activity as ActivityIcon, Zap } from "lucide-react";
 import type { SensorReading } from "@/lib/simulation";
 
@@ -22,6 +23,12 @@ export default function LiveSensorCard({
   color = "blue",
   lastUpdate
 }: LiveSensorCardProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const iconMap = {
     heart: <Heart size={20} />,
     spo2: <ActivityIcon size={20} />,
@@ -60,7 +67,7 @@ export default function LiveSensorCard({
         <span className="text-sm font-normal text-neutral ml-1">{unit}</span>
       </div>
       <div className="text-xs text-neutral mt-1">{label}</div>
-      {lastUpdate && (
+      {lastUpdate && mounted && (
         <div className="text-xs text-neutral/60 mt-2">
           Updated: {lastUpdate.toLocaleTimeString()}
         </div>
